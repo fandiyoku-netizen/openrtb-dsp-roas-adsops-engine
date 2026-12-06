@@ -38,28 +38,42 @@ An end-to-end **Programmatic AdTech & Growth Engineering** case study demonstrat
 [Cold Path: Pandas Analytics & Budget Guard]
   ├── Vectorized KPI Engine (CTR, CVR, CPA, ROAS)
   ├── Anomaly Detection (Attribution_Status == 'Compromised')
-  └── Automated Action Output -> campaign_report.csv
-Campaign Performance & ROAS AnalysisThe table below reflects the actual output exported to data/campaign_report.csv across 4 simulated programmatic campaigns (544 total impressions, 84 clicks, 14 conversions, $1.144 total spend, and $383.14 total revenue):Campaign IDAttribution StatusImpressionsClicksConversionsSpend ($)Revenue ($)CTR (%)CVR (%)CPA ($)ROASAutomated AdsOps ActionCMP_01_ScalerHealthy141185$0.2799$117.8712.77%27.78%$0.06421.11xSCALE_UP (+30% Bid Multiplier)CMP_02_RetargetingHealthy151285$0.3177$144.1718.54%17.86%$0.06453.79xSCALE_UP (+30% Bid Multiplier)CMP_03_BrokenPixelCompromised123200$0.2719$0.0016.26%0.00%$0.270.00xCRITICAL_PAUSE (-100% Bid)CMP_04_HighROASHealthy129184$0.2745$
-Key Analytical Takeaways
-Mean Performance (All Campaigns): Mean ROAS of 329.02x (std: 219.76), Mean CVR of 16.97%, Mean CPA of $0.115.
+  └── Automated Action Output -> campaign_report.csv.
+```
+---
 
-Budget Protection Impact: CMP_03_BrokenPixel generated a healthy CTR (16.26%) but 0% CVR due to broken attribution. Without automated rules, it consumed 23.77% of total campaign spend with zero return.
+## Campaign Performance & ROAS Analysis
 
-Live API Integration Proof (SSP Auction Webhook)
-Real-time HTTP POST payload successfully sent from Google Colab (python-requests/2.32.4) to the cloud Webhook endpoint:
+The table below reflects the actual output exported to [`data/campaign_report.csv`](data/campaign_report.csv) across 4 simulated programmatic campaigns (**544 total impressions**, **84 clicks**, **14 conversions**, **$1.144 total spend**, and **$383.14 total revenue**):
 
-Event: ad_space_auction
+| Campaign ID | Attribution Status | Impressions | Clicks | Conversions | Spend ($) | Revenue ($) | CTR (%) | CVR (%) | CPA ($) | ROAS | Automated AdsOps Action |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| `CMP_01_Scaler` | Healthy | 141 | 18 | 5 | $0.2799 | $117.87 | 12.77% | 27.78% | $0.06 | **421.11x** | `SCALE_UP (+30% Bid Multiplier)` |
+| `CMP_02_Retargeting` | Healthy | 151 | 28 | 5 | $0.3177 | $144.17 | 18.54% | 17.86% | $0.06 | **453.79x** | `SCALE_UP (+30% Bid Multiplier)` |
+| `CMP_03_BrokenPixel` | **Compromised** | 123 | 20 | 0 | $0.2719 | $0.00 | 16.26% | 0.00% | $0.27 | **0.00x** | `CRITICAL_PAUSE (-100% Bid)` |
+| `CMP_04_HighROAS` | Healthy | 129 | 18 | 4 | $0.2745 | $121.10 | 13.95% | 22.22% | $0.07 | **441.17x** | `SCALE_UP (+30% Bid Multiplier)` |
 
-SSP Source: Google_Ad_Manager_Simulated
+### Key Analytical Takeaways
+* **Mean Performance (All Campaigns):** Mean ROAS of **329.02x** (`std: 219.76`), Mean CVR of **16.97%**, Mean CPA of **$0.115**.
+* **Budget Protection Impact:** `CMP_03_BrokenPixel` generated a healthy CTR (`16.26%`) but `0%` CVR due to broken attribution. Without automated rules, it consumed **23.77%** of total campaign spend with zero return.
 
-Ad Unit: ad_space_header_01 (728x90, 300x250 banner) | Bid Floor: $1.50 USD
-How to Run
-Open notebooks/openrtb_dsp_adsops_simulation.ipynb directly in Google Colab.
+---
 
-Replace WEBHOOK_URL with your unique endpoint from Webhook.site and set SEND_LIVE_WEBHOOK = True.
+## How to Run
+1. Open [`notebooks/openrtb_dsp_adsops_simulation.ipynb`](notebooks/openrtb_dsp_adsops_simulation.ipynb) directly in **Google Colab**.
+2. Replace `WEBHOOK_URL` with your unique endpoint from [Webhook.site](https://webhook.site) and set `SEND_LIVE_WEBHOOK = True`.
+3. Run all cells to generate fresh auction logs, inspect live `POST` payloads, and export `campaign_report.csv`.
 
-Run all cells to generate fresh auction logs, inspect live POST payloads, and export campaign_report.csv.
+---
 
-Author: Fandy Alfando Yoku — Performance Marketing & Growth Engineering
+## Live API Integration Proof (SSP Auction Webhook)
 
+Real-time HTTP `POST` payload successfully sent from Google Colab (`python-requests/2.32.4`) to the cloud Webhook endpoint:
+
+* **Event:** `ad_space_auction`
+* **SSP Source:** `Google_Ad_Manager_Simulated`
+* **Ad Unit:** `ad_space_header_01` (`728x90`, `300x250` banner) | **Bid Floor:** `$1.50 USD`
+* **Execution Latency:** `0.002 sec` (`285 bytes`)
+
+<img width="1366" height="741" alt="Screenshot 2026-12-03 18 46 57" src="https://github.com/user-attachments/assets/2a5e0d0e-0ee7-4c74-a9a0-529334396f5e" />
 
