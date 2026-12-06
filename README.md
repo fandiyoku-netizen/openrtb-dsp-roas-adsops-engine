@@ -62,5 +62,4 @@ Run all cells to generate fresh auction logs, inspect live POST payloads, and ex
 
 Author: Fandy Alfando Yoku — Performance Marketing & Growth Engineering
 
-<img width="1366" height="741" alt="Screenshot 2026-12-03 18 46 57" src="https://github.com/user-attachments/assets/e52500fa-d4a6-4d7d-b7be-261a1fb87205" />
 
